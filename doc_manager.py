@@ -8,13 +8,13 @@ class DocumentManager:
         if file_size_mb <= 0:
             raise ValueError("Розмір файлу не може бути 0 або менше")
         if file_size_mb > self.MAX_FILE_SIZE_MB: 
-            raise ValueError("Файл занадто великий")
+            raise ValueError("Файл занадто великий. Максимум 15 МБ")
         
         return "Файл успішно завантажено"
 
-    def assign_schema(self, doc_id, schema_type):
+    def assign_schema(self, _doc_id, schema_type):
         if schema_type not in self.ALLOWED_SCHEMAS:
-            raise ValueError("Невідома схема")
+            raise ValueError(f"Невідома схема: {schema_type}")
         return True
 
     def calculate_processing_time(self, pages):
