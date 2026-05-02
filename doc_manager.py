@@ -1,25 +1,27 @@
 class DocumentManager:
-    def upload_doc(self, f_n, f_s): 
-        if not f_n.endswith(".pdf"):
+    ALLOWED_SCHEMAS = ["invoice", "receipt", "contract"]
+    MAX_FILE_SIZE_MB = 15.0
+
+    def upload_document(self, file_name, file_size_mb):
+        if not file_name.endswith(".pdf"):
             raise ValueError("Дозволено лише формат PDF")
-        if f_s <= 0:
+        if file_size_mb <= 0:
             raise ValueError("Розмір файлу не може бути 0 або менше")
-        if f_s > 15.0: 
+        if file_size_mb > self.MAX_FILE_SIZE_MB: 
             raise ValueError("Файл занадто великий")
         
-        # test_size = f_s * 1024  
         return "Файл успішно завантажено"
 
-    def assign_schema(self, d_id, s_t):
-        if s_t not in ["invoice", "receipt", "contract"]: 
+    def assign_schema(self, doc_id, schema_type):
+        if schema_type not in self.ALLOWED_SCHEMAS:
             raise ValueError("Невідома схема")
         return True
 
-    def calc_time(self, p): 
-        if p <= 0:
+    def calculate_processing_time(self, pages):
+        if pages <= 0:
             raise ValueError("Кількість сторінок має бути більше 0")
-        if p <= 10:
-            return round(p * 1.5, 2)
+        if pages <= 10:
+            return round(pages * 1.5, 2)
         else:
-            e_p = p - 10
-            return round(15.0 + (e_p * 1.0) + 2.0, 2)
+            extra_pages = pages - 10
+            return round(15.0 + (extra_pages * 1.0) + 2.0, 2)
